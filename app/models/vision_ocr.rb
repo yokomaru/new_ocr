@@ -11,9 +11,9 @@ class VisionOcr
     file.write(record.image.download)
     file.rewind
 
-    response = image_annotator.document_text_detection(
+    response = image_annotator.text_detection(
       image: file.path,
-      max_results: 1,
+      max_results: 10,
       image_context: { language_hints: %i[ja] }
     )
 
