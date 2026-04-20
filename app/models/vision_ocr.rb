@@ -1,28 +1,26 @@
-# frozen_string_literal: true
-
+# app/models/vision_ocr.rb
 class VisionOcr
   def self.detect_text(record)
-    raise "画像が添付されていません" unless record.image.attached?
+    return nil unless record.image.attached?
 
-    image_annotator = Google::Cloud::Vision.image_annotator
-
-    file = Tempfile.new([ "image", record.image.filename.extension_with_delimiter ])
+    file = Tempfile.new
     file.binmode
     file.write(record.image.download)
     file.rewind
 
+    image_annotator = Google::Cloud::Vision.image_annotator
+
     response = image_annotator.text_detection(
       image: file.path,
-      max_results: 10,
-      image_context: { language_hints: %i[ja] }
+      image_context: { language_hints: %w[ja] }
     )
 
-    first_response = response.responses.first
+    first = response.responses.first
 
-    raise first_response.error.message if first_response.error&.message.present?
+    return nil if first.error&.message.present?
 
-    first_response.full_text_annotation&.text
+    first.text_annotations.first&.description.to_s.strip
   ensure
-    file&.close!
+    file.close!
   end
 end

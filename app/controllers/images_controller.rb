@@ -20,6 +20,10 @@ class ImagesController < ApplicationController
       end
 
       text = VisionOcr.detect_text(@image)
+
+      if text.blank?
+        text = "(認識できませんでした)"
+      end
       @image.update!(text:)
 
       redirect_to @image, notice: "画像をアップロードしました。"
@@ -27,6 +31,9 @@ class ImagesController < ApplicationController
       render :new, status: :unprocessable_entity
     end
   rescue StandardError => e
+    Rails.logger.error("OCR ERROR: #{e.message}")
+    Rails.logger.error(e.backtrace.join("\n"))
+
     @image.errors.add(:base, "OCRに失敗しました: #{e.message}")
     render :new, status: :unprocessable_entity
   end
