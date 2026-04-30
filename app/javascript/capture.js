@@ -76,9 +76,29 @@
     const context = canvas.getContext("2d");
     // 有効な画像データがある場合drawimage
     if (width && height) {
-      canvas.width = width;
-      canvas.height = height;
-      context.drawImage(video, 0, 0, width, height);
+      // canvas.width = width;
+      // canvas.height = height;
+      // context.drawImage(video, 0, 0, width, height);
+      const videoRect = video.getBoundingClientRect();
+      const frame = document.getElementById("crop-frame");
+      const frameRect = frame.getBoundingClientRect();
+
+      const scaleX = video.videoWidth / videoRect.width;
+      const scaleY = video.videoHeight / videoRect.height;
+
+      const sx = (frameRect.left - videoRect.left) * scaleX;
+      const sy = (frameRect.top - videoRect.top) * scaleY;
+      const sw = frameRect.width * scaleX;
+      const sh = frameRect.height * scaleY;
+
+      canvas.width = sw;
+      canvas.height = sh;
+
+      context.drawImage(
+        video,
+        sx, sy, sw, sh,
+        0, 0, sw, sh
+      );
 
       const data = canvas.toDataURL("image/png");
       photo.setAttribute("src", data);
