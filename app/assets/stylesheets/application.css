@@ -8,3 +8,21 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+ .camera-wrapper {
+  position: relative;
+  width: 320px;
+}
+
+#video {
+  width: 320px;
+}
+
+#crop-frame {
+  position: absolute;
+  left: 20%;
+  top: 20%;
+  width: 50%;
+  aspect-ratio: 1 / 1; /* ←これ重要 */
+  border: 2px solid red;
+}

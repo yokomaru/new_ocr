@@ -1,6 +1,22 @@
 <!-- app/views/images/new.html.erb -->
 <h1>画像アップロード</h1>
 
+<div class="contentarea">
+  <h1>カメラ</h1>
+  <div class="camera">
+    <div class="camera-wrapper">
+      <video id="video">Video stream not available.</video>
+      <div id="crop-frame"></div>
+    </div>
+    <button id="startbutton">Take photo</button>
+  </div>
+  <canvas id="canvas">
+    <div class="output">
+      <img id="photo" alt="The screen capture will appear in this box." />
+    </div>
+   </canvas>
+</div>
+
 <%= form_with model: @image, local: true do |f| %>
   <div>
     <%= f.label :title %><br>
